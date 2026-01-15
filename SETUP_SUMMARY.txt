@@ -1,0 +1,131 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                   🚛 ETS2 CONTROLLER - COMPLETE SETUP 🚛                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📁 PROJECT STRUCTURE (CLEAN & ORGANIZED)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ets2-controller/
+├── frontend-new/src/              ← npm run dev FROM HERE
+│   ├── components/                (SteeringWheel, Throttle, Brake)
+│   ├── assets/
+│   ├── public/
+│   ├── package.json               ✓ npm install
+│   ├── vite.config.js
+│   └── ...
+├── backend/                       ← python websocket_server.py
+│   ├── websocket_server.py        ✓ START THIS (main server)
+│   └── ...
+└── Documentation/
+    ├── START_HERE.md              ← READ THIS FIRST!
+    ├── QUICK_START_DIRECT.md
+    ├── ETS2_CONNECTION_GUIDE.md
+    └── ...
+
+⚡ QUICK START (3 COMMANDS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TERMINAL 1 - Backend Server:
+  $ cd backend
+  $ python websocket_server.py
+  
+  ✓ Wait for: "🚀 WebSocket server running on ws://localhost:8000"
+
+TERMINAL 2 - Frontend Dev Server:
+  $ cd frontend-new/src
+  $ npm install        (first time only)
+  $ npm run dev
+  
+  ✓ Wait for: "Local: http://localhost:5173/"
+
+BROWSER:
+  Visit: http://localhost:5173
+  ✓ You should see: 🟢 Connected status
+
+🎮 CONNECT TO ETS2 (5 STEPS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Launch Euro Truck Simulator 2
+2. Go to: Settings → Controls → Keyboard
+3. Verify key bindings:
+   ✓ Steer Left:  ← (Left Arrow)
+   ✓ Steer Right: → (Right Arrow)
+   ✓ Accelerate:  W
+   ✓ Brake:       S
+4. Click ETS2 window (make it active)
+5. Move steering wheel in browser → truck steers!
+
+🔴 NOT WORKING?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Issue                      Solution
+─────────────────────────  ─────────────────────────────────────────
+"Disconnected"             Check if backend is running (Terminal 1)
+                           Refresh browser (F5)
+
+Truck doesn't move         1. Make sure ETS2 window is focused
+                           2. Check ETS2 key bindings (Settings)
+                           3. Check backend console for output
+
+Only some controls work    Edit backend/websocket_server.py
+                           Verify CONFIG keys match ETS2 settings
+
+Can't install pynput       pip3 install pynput
+                           (or: python -m pip install pynput)
+
+🔧 KEY CHANGES FROM BEFORE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OLD:                                NEW:
+└── src/                            └── frontend-new/
+    ├── package.json                    └── src/
+    ├── vite.config.js                      ├── package.json  ✓
+    ├── index.html                         ├── vite.config.js ✓
+    ├── App.jsx                           ├── index.html ✓
+    └── ...                               ├── App.jsx
+                                         └── ...
+
+Run from: src/ folder directly
+Command: npm run dev (no path prefix needed)
+
+📚 DOCUMENTATION GUIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+START_HERE.md              ← You are here! Full overview
+QUICK_START_DIRECT.md      ← 3-step quick setup
+ETS2_CONNECTION_GUIDE.md   ← Detailed connection + troubleshooting
+README.md                  ← Project overview
+DEPLOYMENT.md              ← Deploy to cloud
+
+✅ VERIFICATION CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Before driving, verify:
+  ☐ Backend running and ready (ws://localhost:8000)
+  ☐ Frontend running and ready (http://localhost:5173)
+  ☐ Browser shows: 🟢 Connected
+  ☐ ETS2 launched
+  ☐ ETS2 window is in focus (clicked on)
+  ☐ ETS2 key bindings verified
+  ☐ Move steering wheel → truck steers
+  ☐ Move throttle → truck accelerates
+  ☐ Move brake → truck brakes
+
+🎉 SUCCESS SIGNS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Browser title shows: "Connected" (green status)
+✓ Backend console shows: "Steering: XX°, Throttle: 0.XX, Brake: 0.XX"
+✓ Truck moves in real-time as you move controls
+✓ Response is smooth and immediate
+✓ All three controls (steering, throttle, brake) work
+
+🚀 YOU'RE READY TO DRIVE!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Your ETS2 Controller is fully set up and ready to use!
+
+Enjoy your long-haul trucking! 🚛
+
+For questions or issues, see ETS2_CONNECTION_GUIDE.md
+
